@@ -1,0 +1,12 @@
+{
+  "name": "wenxian-yuanzhuo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "文献圆桌：四位学术人格小动物陪你共读一篇论文",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
