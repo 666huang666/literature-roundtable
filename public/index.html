@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文献圆桌｜请四位学术人格小动物当读伴，陪你读同一篇论文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231C2A45'/%3E%3Cellipse cx='32' cy='38' rx='21' ry='8' fill='none' stroke='%23E0C080' stroke-width='3'/%3E%3Ccircle cx='32' cy='23' r='6' fill='%23E0C080'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <svg class="mast-art" viewBox="0 0 360 200" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5">
+      <ellipse cx="180" cy="112" rx="150" ry="56"/>
+      <ellipse cx="180" cy="112" rx="112" ry="40"/>
+      <ellipse cx="180" cy="112" rx="70" ry="24"/>
+    </g>
+    <g fill="rgba(255,255,255,.26)">
+      <circle cx="52" cy="96" r="7"/><circle cx="308" cy="96" r="7"/>
+      <circle cx="96" cy="152" r="7"/><circle cx="264" cy="152" r="7"/>
+    </g>
+  </svg>
+  <div class="wrap mast-inner">
+    <div class="mast-top">
+      <div class="mast-kicker">南研万象 · 格外有研　｜　学术人格 AI 创意挑战赛</div>
+      <div class="mast-tools">
+        <span id="modeBadge" class="badge"></span>
+        <button class="ghost" data-act="font-down" title="缩小字号">A-</button>
+        <button class="ghost" data-act="font-up" title="放大字号">A+</button>
+        <button class="bgm-btn" id="bgmToggle" type="button" data-act="bgm-toggle" aria-pressed="true" aria-label="背景音乐" title="背景音乐">
+          <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <svg class="bgm-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 17.5V6.2l9.5-2v11.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6.6" cy="17.5" r="2.4" fill="currentColor"/>
+            <circle cx="16.1" cy="15.5" r="2.4" fill="currentColor"/>
+            <path d="M3 3l20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <h1>文献圆桌</h1>
+    <p class="mast-sub">请四位学术人格小动物当读伴，陪你读同一篇论文</p>
+    <p class="mast-meta">科研阅读场景　·　人格测试“思考路径”维度　·　四大人格建议</p>
+  </div>
+</header>
+
+<nav class="step-nav" id="stepNav" aria-label="步骤索引"></nav>
+<nav class="stance-bar" id="stanceBar"></nav>
+
+<main class="wrap" id="app">
+
+  <section class="panel" id="sec-input" data-step="1">
+    <div class="panel-head">
+      <h2><span class="step">01</span>论文输入</h2>
+      <div class="sample-btns" id="sampleBtns"></div>
+    </div>
+    <div class="field-row">
+      <input id="paperTitle" class="text-input" type="text" placeholder="论文标题（可留空）">
+      <span class="counter" id="charCount">0 字</span>
+    </div>
+    <textarea id="paperText" class="paper-input" rows="10" placeholder="把摘要或正文贴进来，中英文都行。右上角有三篇示例论文。"></textarea>
+    <p class="hint" id="inputHint"></p>
+  </section>
+
+  <section class="panel" id="sec-seats" data-step="2">
+    <div class="panel-head">
+      <h2><span class="step">02</span>选四只小动物上桌</h2>
+      <div class="head-actions">
+        <button class="btn gold" data-act="auto-seat" id="btnAutoSeat">一键组局</button>
+        <button class="btn primary" data-act="open-roundtable" id="btnOpen">开圆桌</button>
+      </div>
+    </div>
+    <div id="seatSlots"></div>
+    <div id="seatReason"></div>
+    <div id="rolePicker"></div>
+  </section>
+
+  <section class="panel" id="sec-run" data-step="3">
+    <div class="panel-head">
+      <h2><span class="step">03</span>原文解剖</h2>
+      <div class="head-actions"><span id="aiStatus" class="ai-status"></span></div>
+    </div>
+    <div id="runProgress"></div>
+    <div id="anatomy"></div>
+  </section>
+
+  <section class="panel" id="sec-cards" data-step="4">
+    <div class="panel-head">
+      <h2><span class="step">04</span>四张发言卡</h2>
+      <div class="head-actions">
+        <button class="btn" data-act="cross-round" id="btnCross">互问一轮</button>
+      </div>
+    </div>
+    <div id="cards"></div>
+  </section>
+
+  <section class="panel" id="sec-cross" data-step="5">
+    <div class="panel-head">
+      <h2><span class="step">05</span>互问记录</h2>
+      <div class="head-actions">
+        <button class="btn" data-act="next-round" id="btnNextRound">再来一轮</button>
+      </div>
+    </div>
+    <div id="cross"></div>
+  </section>
+
+  <section class="panel" id="sec-timeline" data-step="6">
+    <div class="panel-head">
+      <h2><span class="step">06</span>讨论时间线</h2>
+      <div class="head-actions"><span class="legend">灰色来自系统，彩色来自你的操作</span></div>
+    </div>
+    <div id="effectBox"></div>
+    <div id="timeline"></div>
+  </section>
+
+  <section class="panel" id="sec-compare" data-step="7">
+    <div class="panel-head">
+      <h2><span class="step">07</span>换组人格 · 单读对照</h2>
+      <div class="head-actions">
+        <button class="btn" data-act="single-read" id="btnSingle">单读模式</button>
+        <button class="btn" data-act="rerun" id="btnRerun">换一组人格重读</button>
+      </div>
+    </div>
+    <div id="compare"></div>
+  </section>
+
+  <section class="panel" id="sec-harvest" data-step="8">
+    <div class="panel-head">
+      <h2><span class="step">08</span>《阅读收获卡》</h2>
+      <div class="head-actions">
+        <button class="btn gold" data-act="harvest" id="btnHarvest">收桌</button>
+        <button class="btn" data-act="copy-md" id="btnCopy">复制 Markdown</button>
+        <button class="btn" data-act="export-txt" id="btnExport">导出文本</button>
+      </div>
+    </div>
+    <div id="harvest"></div>
+  </section>
+
+  <section class="panel foot-panel">
+    <div class="foot-row">
+      <button class="btn danger" data-act="reset">重新开始 / 换论文</button>
+      <span class="foot-note">每条观点绑定原文；原文没说的标「推测」；不编造文献与数据。</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="busy-pill" id="busyPill" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<div class="role-pop" id="rolePop" hidden></div>
+
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card">
+    <h3>模型设置</h3>
+    <p class="modal-note" id="routeNote"></p>
+    <label class="fld">自己的千问 Key（可不填）
+      <input type="password" id="setKey" class="text-input" placeholder="留空就用站点自带的 Key" autocomplete="off">
+    </label>
+    <label class="fld">模型
+      <select id="setModel" class="text-input">
+        <option value="qwen3.8-flash">qwen3.8-flash（默认，快且省）</option>
+        <option value="qwen3.8-max">qwen3.8-max（更强）</option>
+      </select>
+    </label>
+    <label class="fld">Base URL
+      <input type="text" id="setBase" class="text-input" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1">
+    </label>
+    <p class="modal-note">Key 只存在你这台浏览器的 localStorage 里，不写进代码，也不提交仓库。</p>
+    <div class="modal-actions">
+      <button class="btn" data-act="test-key" id="btnTestKey">测试连接</button>
+      <span class="test-result" id="testResult"></span>
+      <span class="grow"></span>
+      <button class="btn" data-act="close-settings">关闭</button>
+      <button class="btn primary" data-act="save-settings">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="askModal" hidden>
+  <div class="modal-card">
+    <h3 id="askTitle">提问</h3>
+    <p class="modal-note" id="askNote"></p>
+    <textarea id="askText" class="paper-input" rows="4" placeholder=""></textarea>
+    <div class="modal-actions">
+      <span class="grow"></span>
+      <button class="btn" data-act="close-ask">取消</button>
+      <button class="btn primary" data-act="submit-ask">发送</button>
+    </div>
+  </div>
+</div>
+
+<audio id="bgmAudio" src="audio/bgm.mp3" loop preload="auto"></audio>
+
+<!-- 托管模型服务 SDK：发布在托管站点上时免 Key 调模型；加载不到会自动退回百炼/本地代理 -->
+<script src="vendor/cloud-sdk.js"></script>
+<script src="js/util.js"></script>
+<script src="js/wbcloud.js"></script>
+<script src="js/music.js"></script>
+<script src="js/personas.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/papers.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/state.js"></script>
+<script src="js/pipeline.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
